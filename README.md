@@ -14,7 +14,7 @@ $$H_0: \Sigma=\Sigma_2\otimes\Sigma_1 \quad \text{versus} \quad H_1:\Sigma\neq \
 where $\Sigma_1$ and $\Sigma_2$ denote the row and column covariance
 matrices, respectively.
 
-Suppose $K^{1/2}CK^{1/2,\top}$ be the Kronecker-core decomposition of
+Let $K^{1/2}CK^{1/2,\top}$ be the Kronecker-core decomposition of
 $\Sigma$. Here $K$ and $C$ are referred to as the separable and core
 components of $\Sigma$. According to Hoff et al. (2023), $K$ accounts
 for the most separable part of $\Sigma$, while the remaining part $C$ is
