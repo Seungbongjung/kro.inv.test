@@ -1,7 +1,7 @@
 kro.inv.test
 ================
 Bongjung Sung
-2026-06-30
+2026-07-02
 
 ### Kronecker-Invariant Tests for High-Dimensional Separability Testing
 
@@ -39,8 +39,8 @@ $\hat{C}$. For each test, we provide functions that implement
 Monte-Carlo simulations of the corresponding test statistics under both
 the null and alternative hypotheses. The empirical power is evaluated
 based on a Monte-Carlo simulation scheme. The nonparametric power is
-also provided for the largest eigenvalue test, whose the asymptotic null
-distribution was derived, by comparing the test statistic to its
+also provided for the largest eigenvalue test for which the asymptotic
+null distribution was derived, by comparing the test statistic to its
 asymptotic null distribution, which is the Tracy-Widom law.
 
 The functions that randomly generate a list of the parameters
