@@ -2,8 +2,8 @@
 #'
 #' Implement the Monte-Carlo simulations of the test statistic based on the the extended LRT, applied to the sample core \eqn{\hat{C}}, for Gaussian populations as benchmark cases under the null hypothesis of separability.
 #' Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The extended LRT by Wang and Xu (2021) aims to test the sphericity of the population covariance matrix.
-#' The test statistic may be transformed following Theorem 1--2 of Wang and Xu (2021) if \code{trans}=TRUE. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
-#' For the details, see Section 3.2 and 5.1 of Sung and Hoff (2025). Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
+#' The test statistic may be transformed following Theorem 1--2 of Wang and Xu (2021) if \code{trans=TRUE}. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
+#' For the details, see Section 3.2 and 5.1 of Sung and Hoff (2025). Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
 #'
 #' @param n the sample size.
 #' @param p1 the row dimension.
@@ -67,7 +67,7 @@ elrt.null=function(n,p1,p2,center=TRUE,trans=TRUE,samp.num=1000,iter=10){
     test.stat=c(test.stat,null.stat)
 
     if(i%%iter==0){
-      print(paste(i,"th iteration done.",sep=""))
+      message(i,"th iteration done.")
     }
 
   }
@@ -80,9 +80,9 @@ elrt.null=function(n,p1,p2,center=TRUE,trans=TRUE,samp.num=1000,iter=10){
 #' Test statistic based on the extended LRT for sphericity testing under the alternative regime
 #'
 #' Implement the Monte-Carlo simulations of the test statistic based on the the extended LRT, applied to the sample core \eqn{\hat{C}}, for Gaussian populations as benchmark cases under the alternative regime.
-#' Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic may be transformed following Theorem 1--2 of Wang and Xu (2021) if \code{trans}=TRUE. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
+#' Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic may be transformed following Theorem 1--2 of Wang and Xu (2021) if \code{trans=TRUE}. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
 #' For the details, see Section 3.2 and 5.1 of Sung and Hoff (2025).
-#' The population covariance matrix should be specified in \code{sigma}. Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
+#' The population covariance matrix should be specified in \code{sigma}. Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
 #'
 #' @param n the sample size.
 #' @param p1 the row dimension.
@@ -157,7 +157,7 @@ elrt.alt=function(n,p1,p2,sigma,center=TRUE,trans=TRUE,samp.num=1000,iter=10){
     test.stat=c(test.stat,alt.stat)
 
     if(i%%iter==0){
-      print(paste(i,"th iteration done.",sep=""))
+      message(i,"th iteration done.")
     }
 
   }
@@ -214,10 +214,10 @@ elrt.alt=function(n,p1,p2,sigma,center=TRUE,trans=TRUE,samp.num=1000,iter=10){
 #' @export
 elrt.power=function(n,p1,p2,sigma,alpha=0.05,center=TRUE,null.samp.num=1000,alt.samp.num=1000,iter=10){
 
-  print(paste("Simulating the test statistics under the alternative."))
+  message("Simulating the test statistics under the alternative.")
   alt.stat=elrt.alt(n,p1,p2,sigma,center=center,samp.num=alt.samp.num,iter=iter)
 
-  print(paste("Simulating the test statistics under the null."))
+  message("Simulating the test statistics under the null.")
   null.stat=elrt.null(n,p1,p2,center=FALSE,samp.num=null.samp.num,iter=iter)
 
   # computing p-values
@@ -300,7 +300,7 @@ elrt.power.dat=function(dat,center=TRUE,samp.num=1000,iter=10){
   test.stat=test.stat+para
 
   # Monte-Carlo simulations of null test statistics
-  print("Simulating the null test statistics.")
+  message("Simulating the null test statistics.")
   null.stat=elrt.null(n,p1,p2,center=FALSE,samp.num=samp.num,iter=iter)
 
   # Monte-Carlo based empirical power

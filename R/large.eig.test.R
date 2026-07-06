@@ -2,10 +2,10 @@
 #'
 #' Implement the Monte-Carlo simulations of the test statistic based on the largest eigenvalue of the sample core \eqn{\hat{C}} for Gaussian populations as benchmark cases under the null hypothesis of separability.
 #' Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}.
-#' The test statistic may be transformed to approximate the Tracy-Widom (\code{TW}) law if \code{trans}=TRUE. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
-#' If the population covariance matrix under the null is assumed to be known (\code{sigma.known}=TRUE), the transformation is done regardless of \code{trans} based on the Kronecker MLE (the separable component of \eqn{S}).
+#' The test statistic may be transformed to approximate the Tracy-Widom (\code{TW}) law if \code{trans=TRUE}. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
+#' If the population covariance matrix under the null is assumed to be known (\code{sigma.known=TRUE}), the transformation is done regardless of \code{trans} based on the Kronecker MLE (the separable component of \eqn{S}).
 #' For the details, see (20) of Sung and Hoff (2025). Unless transformed, the function will return the values of \eqn{\lambda_1 (\hat{C})}.
-#' Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
+#' Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
 #'
 #' @param n the sample size.
 #' @param p1 the row dimension.
@@ -77,7 +77,7 @@ large.eig.null=function(n,p1,p2,center=TRUE,trans=TRUE,sigma.known=FALSE,samp.nu
     }
 
     if(i%%iter==0){
-      print(paste(i,"th iteration done.",sep=""))
+      message(i,"th iteration done.")
     }
 
   }
@@ -91,10 +91,10 @@ large.eig.null=function(n,p1,p2,center=TRUE,trans=TRUE,sigma.known=FALSE,samp.nu
 #'
 #' Implement the Monte-Carlo simulations of the test statistic based on the largest eigenvalue of the sample core \eqn{\hat{C}} for Gaussian populations as benchmark cases under the alternative regime.
 #' Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}.
-#' The test statistic may be transformed to approximate the Tracy-Widom (\code{TW}) law if \code{trans}=TRUE, particularly under the local alternative regime (see Theorem 2 of Sung and Hoff (2025)). This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
-#' If the population covariance matrix of the mean is assumed to be known (\code{sigma.known}=TRUE), the transformation is done regardless of \code{trans} based on the Kronecker MLE (the separable component of \eqn{S}).
+#' The test statistic may be transformed to approximate the Tracy-Widom (\code{TW}) law if \code{trans=TRUE}, particularly under the local alternative regime (see Theorem 2 of Sung and Hoff (2025)). This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
+#' If the population covariance matrix of the mean is assumed to be known (\code{sigma.known=TRUE}), the transformation is done regardless of \code{trans} based on the Kronecker MLE (the separable component of \eqn{S}).
 #' For the details, see (20) of Sung and Hoff (2025). Unless transformed, the function will return the values of \eqn{\lambda_1 (\hat{C})}.
-#' Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
+#' Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
 #'
 #' @param n the sample size.
 #' @param p1 the row dimension.
@@ -177,7 +177,7 @@ large.eig.alt=function(n,p1,p2,sigma,center=TRUE,trans=TRUE,sigma.known=FALSE,sa
     }
 
     if(i%%iter==0){
-      print(paste(i,"th iteration done.",sep=""))
+      message(i,"th iteration done.")
     }
 
   }
@@ -236,10 +236,10 @@ large.eig.alt=function(n,p1,p2,sigma,center=TRUE,trans=TRUE,sigma.known=FALSE,sa
 #' @export
 large.eig.power=function(n,p1,p2,sigma,alpha=0.05,center=TRUE,null.samp.num=1000,alt.samp.num=1000,iter=10){
 
-  print(paste("Simulating the test statistics under the alternative."))
+  message("Simulating the test statistics under the alternative.")
   alt.stat=large.eig.alt(n,p1,p2,sigma,center=center,samp.num=alt.samp.num,iter=iter)
 
-  print(paste("Simulating the test statistics under the null."))
+  message("Simulating the test statistics under the null.")
   null.stat=large.eig.null(n,p1,p2,center=FALSE,samp.num=null.samp.num,iter=iter)
 
   # computing p-values
@@ -254,6 +254,7 @@ large.eig.power=function(n,p1,p2,sigma,alpha=0.05,center=TRUE,null.samp.num=1000
               para.power=para.power,nonpara.power=nonpara.power))
 
 }
+
 
 #' Empirical power of the test based on the largest eigenvalue of the sample core with the given data
 #'
@@ -331,7 +332,7 @@ large.eig.power.dat=function(dat,center=TRUE,samp.num=1000,iter=10){
   test.stat=gamma0*n^(2/3)*(test.stat-E.plus)
 
   # Monte-Carlo simulations of null test statistics
-  print("Simulating the null test statistics.")
+  message("Simulating the null test statistics.")
   null.stat=large.eig.null(n,p1,p2,center=FALSE,samp.num=samp.num,iter=iter)
 
   # Monte-Carlo based empirical power

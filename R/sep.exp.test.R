@@ -4,8 +4,8 @@
 #' Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic is given by
 #' \deqn{ T(Y)=|| \hat{C} ||_F^2/p-1,}
 #'  where \eqn{p = p_1 p_2} for row and column dimensions, \eqn{p_1} and \eqn{p_2}, respectively.
-#' The test statistic may be transformed as \eqn{nT(Y)-p-1} if \code{trans}=TRUE.
-#' For the details, see Section 3.3 and 5.1 of Sung and Hoff (2025). Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
+#' The test statistic may be transformed as \eqn{nT(Y)-p-1} if \code{trans=TRUE}.
+#' For the details, see Section 3.3 and 5.1 of Sung and Hoff (2025). Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
 #'
 #' @param n the sample size.
 #' @param p1 the row dimension.
@@ -58,7 +58,7 @@ sep.exp.null=function(n,p1,p2,center=TRUE,trans=TRUE,samp.num=1000,iter=10){
     test.stat=c(test.stat,null.stat)
 
     if(i%%iter==0){
-      print(paste(i,"th iteration done.",sep=""))
+      message(i,"th iteration done.")
     }
 
   }
@@ -74,8 +74,8 @@ sep.exp.null=function(n,p1,p2,center=TRUE,trans=TRUE,samp.num=1000,iter=10){
 #' Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic is given by
 #' \deqn{ T(Y)=|| \hat{C} ||_F^2/p-1,}
 #'  where \eqn{p = p_1 p_2} for row and column dimensions, \eqn{p_1} and \eqn{p_2}, respectively.
-#' The test statistic may be transformed as \eqn{nT(Y)-p-1} if \code{trans}=TRUE. For the details, see Section 3.3 and 5.1 of Sung and Hoff (2025).
-#' The population covariance matrix should be specified in \code{sigma}. Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
+#' The test statistic may be transformed as \eqn{nT(Y)-p-1} if \code{trans=TRUE}. For the details, see Section 3.3 and 5.1 of Sung and Hoff (2025).
+#' The population covariance matrix should be specified in \code{sigma}. Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
 #'
 #' @param n the sample size.
 #' @param p1 the row dimension.
@@ -137,7 +137,7 @@ sep.exp.alt=function(n,p1,p2,sigma,center=TRUE,trans=TRUE,samp.num=1000,iter=10)
     test.stat=c(test.stat,alt.stat)
 
     if(i%%iter==0){
-      print(paste(i,"th iteration done.",sep=""))
+      message(i,"th iteration done.")
     }
 
   }
@@ -191,10 +191,10 @@ sep.exp.alt=function(n,p1,p2,sigma,center=TRUE,trans=TRUE,samp.num=1000,iter=10)
 #' @export
 sep.exp.power=function(n,p1,p2,sigma,alpha=0.05,center=TRUE,null.samp.num=1000,alt.samp.num=1000,iter=10){
 
-  print(paste("Simulating the test statistics under the alternative."))
+  message("Simulating the test statistics under the alternative.")
   alt.stat=sep.exp.alt(n,p1,p2,sigma,center=center,samp.num=alt.samp.num,iter=iter)
 
-  print(paste("Simulating the test statistics under the null."))
+  message("Simulating the test statistics under the null.")
   null.stat=sep.exp.null(n,p1,p2,center=FALSE,samp.num=null.samp.num,iter=iter)
 
   # computing p-values
@@ -264,7 +264,7 @@ sep.exp.power.dat=function(dat,center=TRUE,samp.num=1000,iter=10){
   test.stat=n/p*sum(S.core^2)-p-1
 
   # Monte-Carlo simulations of null test statistics
-  print("Simulating the null test statistics.")
+  message("Simulating the null test statistics.")
   null.stat=sep.exp.null(n,p1,p2,center=FALSE,samp.num=samp.num,iter=iter)
 
   # Monte-Carlo based empirical power

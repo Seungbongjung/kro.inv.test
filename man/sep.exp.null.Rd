@@ -37,8 +37,8 @@ Implement the Monte-Carlo simulations of the test statistic based on the separab
 Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic is given by
 \deqn{ T(Y)=|| \hat{C} ||_F^2/p-1,}
  where \eqn{p = p_1 p_2} for row and column dimensions, \eqn{p_1} and \eqn{p_2}, respectively.
-The test statistic may be transformed as \eqn{nT(Y)-p-1} if \code{trans}=TRUE.
-For the details, see Section 3.3 and 5.1 of Sung and Hoff (2025). Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
+The test statistic may be transformed as \eqn{nT(Y)-p-1} if \code{trans=TRUE}.
+For the details, see Section 3.3 and 5.1 of Sung and Hoff (2025). Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
 }
 \examples{
 p1=5; p2=3; n=60

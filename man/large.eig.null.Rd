@@ -38,10 +38,10 @@ the vector of \code{samp.num} Monte-Carlo simulated null test statistics based o
 \description{
 Implement the Monte-Carlo simulations of the test statistic based on the largest eigenvalue of the sample core \eqn{\hat{C}} for Gaussian populations as benchmark cases under the null hypothesis of separability.
 Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}.
-The test statistic may be transformed to approximate the Tracy-Widom (\code{TW}) law if \code{trans}=TRUE. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
-If the population covariance matrix under the null is assumed to be known (\code{sigma.known}=TRUE), the transformation is done regardless of \code{trans} based on the Kronecker MLE (the separable component of \eqn{S}).
+The test statistic may be transformed to approximate the Tracy-Widom (\code{TW}) law if \code{trans=TRUE}. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
+If the population covariance matrix under the null is assumed to be known (\code{sigma.known=TRUE}), the transformation is done regardless of \code{trans} based on the Kronecker MLE (the separable component of \eqn{S}).
 For the details, see (20) of Sung and Hoff (2025). Unless transformed, the function will return the values of \eqn{\lambda_1 (\hat{C})}.
-Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
+Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
 }
 \examples{
 p1=10; p2=10; n=400

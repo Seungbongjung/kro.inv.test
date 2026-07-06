@@ -299,7 +299,7 @@ pi.core=function(para.list,lambda0=0.5,root="sym"){
     if(0<lambda0 && lambda0<1){
       lambda=lambda0
     }else{
-      print("Invalid choice of lambda0: it should be in (0,1). A non-spiked eigenvalue is thus randomly generated from Unif(0,1).")
+      message("Invalid choice of lambda0: it should be in (0,1). A non-spiked eigenvalue is thus randomly generated from Unif(0,1).")
       lambda=stats::runif(1,0,1)
     }
   }
