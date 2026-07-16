@@ -40,9 +40,12 @@ Hoff, Peter, McCormack, Andrew and Zhang, Anru R. (2023). [Core shrinkage covari
 ```{r eval=FALSE}
 # Development version 
 devtools::install_github("Seungbongjung/kro.inv.test")
+
+# CRAN-approved version 
+install.packages("kro.inv.test")
 ```
 
-### Example
+### Examples
 
 ```{r eval=FALSE}
 

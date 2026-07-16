@@ -1,7 +1,7 @@
 kro.inv.test
 ================
 Bongjung Sung
-2026-07-02
+2026-07-06
 
 ### Kronecker-Invariant Tests for High-Dimensional Separability Testing
 
@@ -61,9 +61,12 @@ data](https://arxiv.org/abs/2207.12484)
 ``` r
 # Development version 
 devtools::install_github("Seungbongjung/kro.inv.test")
+
+# CRAN-approved version 
+install.packages("kro.inv.test")
 ```
 
-### Example
+### Examples
 
 ``` r
 set.seed(100)
