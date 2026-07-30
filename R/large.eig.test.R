@@ -172,7 +172,7 @@ large.eig.alt=function(n,p1,p2,sigma,center=TRUE,trans=TRUE,sigma.known=FALSE,sa
       # transform the test statistic using the Kronecker MLE
 
       para=tw.para(S.kcd$K1,S.kcd$K2,n)
-      null.stat=para[1]*n^(2/3)*(alt.stat-para[2])
+      alt.stat=para[1]*n^(2/3)*(alt.stat-para[2])
       test.stat=c(test.stat,alt.stat)
     }
 
