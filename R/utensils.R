@@ -84,54 +84,6 @@ dat2cov=function(dat,center){
 
 }
 
-#' Parameters of the transformation to obtain the Tracy-Widom law
-#'
-#' Compute parameters associated with transforming the largest eigenvalue of the sample core to obtain \code{TW}-law.
-#'
-#' @param K1 the \eqn{p1 \times p1} covariance matrix.
-#' @param K2 the \eqn{p2 \times p2} covariance matrix.
-#' @param n the sample size.
-#'
-#' @return a vector of parameters that are associated with transforming the largest eigenvalue of the sample core to obtain \code{TW}-law.
-#'
-#' @author Bongjung Sung
-#' @examples
-#'
-#' set.seed(100)
-#' p1=3; p2=5; n=60; p=p1*p2
-#' X=matrix(rnorm(p*n),ncol=p)
-#' S=crossprod(X,X)/n
-#' S.kcd=covKCD::covKCD(S,p1,p2)
-#' K1=S.kcd$K1
-#' K2=S.kcd$K2
-#' tw.para(K1,K2,n)
-#'
-#'@import stats
-#'@export
-tw.para=function(K1,K2,n){
-
-  p1=ncol(K1); p2=ncol(K2)
-  p=p1*p2
-  K1.eig=1/eigen(K1)$values
-  K2.eig=1/eigen(K2)$values
-
-  K.eig=as.numeric(kronecker(K1.eig,K2.eig))
-  K.eig.max=max(K1.eig)*max(K2.eig)
-
-  f=function(x){
-    num=(sum((x*K.eig/(1-x*K.eig))^2)/p-n/p)^2
-    return(num)
-  }
-
-  xi=stats::optimize(f,lower=1e-03,upper=1/K.eig.max)$minimum
-  E.plus=1/xi*(1+p/n*sum((xi*K.eig/(1-xi*K.eig))/p))
-  gamma0=(p/n)*sum((K.eig/(1-xi*K.eig))^3)/p+1/(xi^3)
-  gamma0=gamma0^(-1/3)
-
-  return(c(gamma0,E.plus))
-
-}
-
 #' Parameters of the transformation for the extended LRT statistic
 #'
 #' Compute the parameters associated with transforming the extended LRT statistic based on the sample core.
