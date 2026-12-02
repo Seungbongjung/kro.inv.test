@@ -1,12 +1,12 @@
 ## Test Environments
-* Local OS: x86_64-redhat-linux-gnu, R 4.6.1
-* win-builder: x86_64-w64-mingw32, R 4.6.1 
-* R-hub v2: x86_64-pc-linux-gnu, R Under development (unstable) (2026-09-07 r90504)
-* R-hub v2: x86_64-w64-mingw32, R Under development (unstable) (2026-09-07 r90504 ucrt)
+* Local OS: x86_64-redhat-linux-gnu, R 4.6.2
+* win-builder: x86_64-w64-mingw32, R 4.6.2
+* R-hub v2: x86_64-pc-linux-gnu, R Under development (unstable) (2026-11-30 r91009)
+* R-hub v2: x86_64-w64-mingw32, R Under development (unstable) (2026-11-17 r90926 ucrt)
 
 ## R CMD check results
 
-0 errors | 0 warnings | 1 note
+0 errors | 0 warnings | 0 note
 
 ## Notes
 

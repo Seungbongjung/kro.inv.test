@@ -32,6 +32,9 @@ elrt.alt(
 
 \item{iter}{the unit number at which to print the number of current iterations; 10 by default.}
 }
+\value{
+the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the extended LRT, applied to the sample core.
+}
 \description{
 Implement the Monte-Carlo simulations of the test statistic based on the the extended LRT, applied to the sample core \eqn{\hat{C}}, for Gaussian populations as benchmark cases under the alternative regime.
 Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic may be transformed following Theorem 1--2 of Wang and Xu (2021) if \code{trans}=TRUE. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.

@@ -20,7 +20,7 @@ elrt.power.dat(dat, center = TRUE, samp.num = 1000, iter = 10)
 \describe{
 \item{test.stat}{the computed test statistic based on \code{dat} after some transformation;}
 \item{null.stat}{the vector of \code{samp.num} Monte-Carlo simulated null test statistics after some transformation;}
-\item{para.pval}{the p-value evaluated based on Monte-Carlo approximated empirical null distribution (\code{null.stat});}
+\item{para.pval}{the p-value evaluated based on Monte-Carlo approximated empirical null distribution (\code{null.stat}).}
 }
 }
 \description{

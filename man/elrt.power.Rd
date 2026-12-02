@@ -41,7 +41,7 @@ elrt.power(
 \item{alt.stat}{the vector of \code{alt.samp.num} Monte-Carlo simulated test statistics under \eqn{N_{p_1 \times p_2}(0, \code{sigma}) after some transformation};}
 \item{null.stat}{the vector of \code{null.samp.num} Monte-Carlo simulated test statistics under the null after some transformation;}
 \item{para.pval}{the vector of p-values for each test statistic in \code{alt.stat} evaluated based on Monte-Carlo approximated empirical null distribution (\code{null.stat});}
-\item{para.power}{the proportion of the p-values in \code{para.pval} smaller than \code{alpha};}
+\item{para.power}{the proportion of the p-values in \code{para.pval} smaller than \code{alpha}.}
 }
 }
 \description{

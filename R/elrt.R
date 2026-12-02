@@ -93,6 +93,8 @@ elrt.null=function(n,p1,p2,center=TRUE,trans=FALSE,samp.num=1000,iter=10){
 #' @param samp.num the number of iterations for the Monte-Carlo simulation; 1000 by default.
 #' @param iter the unit number at which to print the number of current iterations; 10 by default.
 #'
+#' @return the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the extended LRT, applied to the sample core.
+#'
 #' @author Bongjung Sung
 #'
 #' @examples
@@ -187,7 +189,7 @@ elrt.alt=function(n,p1,p2,sigma,center=TRUE,trans=FALSE,samp.num=1000,iter=10){
 #' \item{alt.stat}{the vector of \code{alt.samp.num} Monte-Carlo simulated test statistics under \eqn{N_{p_1 \times p_2}(0, \code{sigma}) after some transformation};}
 #' \item{null.stat}{the vector of \code{null.samp.num} Monte-Carlo simulated test statistics under the null after some transformation;}
 #' \item{para.pval}{the vector of p-values for each test statistic in \code{alt.stat} evaluated based on Monte-Carlo approximated empirical null distribution (\code{null.stat});}
-#' \item{para.power}{the proportion of the p-values in \code{para.pval} smaller than \code{alpha};}
+#' \item{para.power}{the proportion of the p-values in \code{para.pval} smaller than \code{alpha}.}
 #' }
 #'
 #' @author Bongjung Sung
@@ -245,7 +247,7 @@ elrt.power=function(n,p1,p2,sigma,alpha=0.05,center=TRUE,null.samp.num=1000,alt.
 #' \describe{
 #' \item{test.stat}{the computed test statistic based on \code{dat} after some transformation;}
 #' \item{null.stat}{the vector of \code{samp.num} Monte-Carlo simulated null test statistics after some transformation;}
-#' \item{para.pval}{the p-value evaluated based on Monte-Carlo approximated empirical null distribution (\code{null.stat});}
+#' \item{para.pval}{the p-value evaluated based on Monte-Carlo approximated empirical null distribution (\code{null.stat}).}
 #' }
 #'
 #' @author Bongjung Sung

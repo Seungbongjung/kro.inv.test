@@ -32,6 +32,9 @@ sep.exp.alt(
 
 \item{iter}{the unit number at which to print the number of current iterations; 10 by default.}
 }
+\value{
+the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the separable expansion of the sample core.
+}
 \description{
 Implement the Monte-Carlo simulations of the test statistic based on the separable expansion of the sample core \eqn{\hat{C}} for Gaussian populations as benchmark cases under the alternative regime.
 Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic is given by
