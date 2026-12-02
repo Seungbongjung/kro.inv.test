@@ -10,8 +10,7 @@ large.eig.alt(
   p2,
   sigma,
   center = TRUE,
-  trans = TRUE,
-  sigma.known = FALSE,
+  trans = FALSE,
   samp.num = 1000,
   iter = 10
 )
@@ -27,24 +26,21 @@ large.eig.alt(
 
 \item{center}{logical, whether to center the data or not; TRUE by default.}
 
-\item{trans}{logical,whether to transform the test statistic to approximate \code{TW}-law or not; TRUE by default.}
-
-\item{sigma.known}{logical, whether to assume the known population covariance matrix or not; FALSE by default. If TRUE, the transformed test statistic is returned, regardless of \code{trans}.}
+\item{trans}{logical,whether to transform the test statistic to approximate \code{TW}-law or not; FALSE by default.}
 
 \item{samp.num}{the number of iterations for the Monte-Carlo simulation; 1000 by default.}
 
 \item{iter}{the unit number at which to print the number of current iterations; 10 by default.}
 }
 \value{
-the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the largest eigenvalue of the sample core under the alternative.
+the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the largest eigenvalue of the sample core under \eqn{}.
 }
 \description{
 Implement the Monte-Carlo simulations of the test statistic based on the largest eigenvalue of the sample core \eqn{\hat{C}} for Gaussian populations as benchmark cases under the alternative regime.
 Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}.
-The test statistic may be transformed to approximate the Tracy-Widom (\code{TW}) law if \code{trans=TRUE}, particularly under the local alternative regime (see Theorem 2 of Sung and Hoff (2025)). This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
-If the population covariance matrix of the mean is assumed to be known (\code{sigma.known=TRUE}), the transformation is done regardless of \code{trans} based on the Kronecker MLE (the separable component of \eqn{S}).
-For the details, see (20) of Sung and Hoff (2025). Unless transformed, the function will return the values of \eqn{\lambda_1 (\hat{C})}.
-Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
+The test statistic may be transformed to approximate the Tracy-Widom (\code{TW}) law if \code{trans=TRUE}, particularly under the local alternative regime (see Appendix C.2 of Sung and Hoff (2025)). This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)} (see Conjecture 1 of Sung and Hoff (2025)).
+Unless transformed, the function will return the values of \eqn{\lambda_1 (\hat{C})}.
+Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered (\code{center=TRUE}).
 }
 \examples{
 p1=12; p2=8; n=120

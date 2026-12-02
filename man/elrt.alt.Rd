@@ -10,7 +10,7 @@ elrt.alt(
   p2,
   sigma,
   center = TRUE,
-  trans = TRUE,
+  trans = FALSE,
   samp.num = 1000,
   iter = 10
 )
@@ -26,20 +26,17 @@ elrt.alt(
 
 \item{center}{logical, whether to center the data or not; TRUE by default.}
 
-\item{trans}{logical,whether to transform the test statistic; TRUE by default.}
+\item{trans}{logical,whether to transform the test statistic; FALSE by default.}
 
 \item{samp.num}{the number of iterations for the Monte-Carlo simulation; 1000 by default.}
 
 \item{iter}{the unit number at which to print the number of current iterations; 10 by default.}
 }
-\value{
-the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the extended LRT, applied to the sample core, under the alternative.
-}
 \description{
 Implement the Monte-Carlo simulations of the test statistic based on the the extended LRT, applied to the sample core \eqn{\hat{C}}, for Gaussian populations as benchmark cases under the alternative regime.
-Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic may be transformed following Theorem 1--2 of Wang and Xu (2021) if \code{trans=TRUE}. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
-For the details, see Section 3.2 and 5.1 of Sung and Hoff (2025).
-The population covariance matrix should be specified in \code{sigma}. Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data should be centered.
+Here the sample core \eqn{\hat{C}} refers to the core component of the sample covariance matrix \eqn{S}. The test statistic may be transformed following Theorem 1--2 of Wang and Xu (2021) if \code{trans}=TRUE. This transformation is based on the quantities depending only on \eqn{(n,p_1,p_2)}.
+For the details, see Section 3.2 and 5.2 of Sung and Hoff (2025).
+The population covariance matrix should be specified in \code{sigma}. Also, if the mean is assumed to be known, you may not center the data (\code{center=FALSE}). Otherwise, the data center should be centered.
 }
 \examples{
 p1=12; p2=10; r=4; n=200
