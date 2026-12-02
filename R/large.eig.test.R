@@ -94,7 +94,7 @@ large.eig.null=function(n,p1,p2,center=TRUE,trans=FALSE,samp.num=1000,iter=10){
 #' @param samp.num the number of iterations for the Monte-Carlo simulation; 1000 by default.
 #' @param iter the unit number at which to print the number of current iterations; 10 by default.
 #'
-#' @return the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the largest eigenvalue of the sample core under \eqn{}.
+#' @return the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the largest eigenvalue of the sample core under \eqn{N_{p_1 \times p_2}(0, \code{sigma})}.
 #'
 #' @author Bongjung Sung
 #'
@@ -189,7 +189,7 @@ large.eig.alt=function(n,p1,p2,sigma,center=TRUE,trans=FALSE,samp.num=1000,iter=
 #'
 #' @return \code{large.eig.power} returns a list of the following elements:
 #' \describe{
-#' \item{alt.stat}{the vector of \code{alt.samp.num} Monte-Carlo simulated test statistics under \eqn{N_{p_1 \times p_2}(0, \code{sigma}) after some transformation};}
+#' \item{alt.stat}{the vector of \code{alt.samp.num} Monte-Carlo simulated test statistics under \eqn{N_{p_1 \times p_2}(0, \code{sigma})} after some transformation;}
 #' \item{null.stat}{the vector of \code{null.samp.num} Monte-Carlo simulated test statistics under the null after some transformation;}
 #' \item{para.pval}{the vector of p-values for each test statistic in \code{alt.stat} evaluated based on Monte-Carlo approximated empirical null distribution (\code{null.stat});}
 #' \item{para.power}{the proportion of the p-values in \code{para.pval} smaller than \code{alpha};}

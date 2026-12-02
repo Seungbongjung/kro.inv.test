@@ -33,7 +33,7 @@ large.eig.alt(
 \item{iter}{the unit number at which to print the number of current iterations; 10 by default.}
 }
 \value{
-the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the largest eigenvalue of the sample core under \eqn{}.
+the vector of \code{samp.num} Monte-Carlo simulated test statistics based on the largest eigenvalue of the sample core under \eqn{N_{p_1 \times p_2}(0, \code{sigma})}.
 }
 \description{
 Implement the Monte-Carlo simulations of the test statistic based on the largest eigenvalue of the sample core \eqn{\hat{C}} for Gaussian populations as benchmark cases under the alternative regime.
