@@ -485,7 +485,7 @@ large.eig.power.perm=function(n,p1,p2,sigma,alpha=0.05,center=TRUE,iter=1000,n.i
 #' @import covKCD
 #' @import rTensor
 #' @export
-large.eig.power.dat.perm=function(dat,center=TRUE,perm.iter=100,n.iter=10){
+large.eig.power.dat.perm=function(dat,center=TRUE,perm.iter=1000,n.iter=10){
 
   # dimension of data
   dat.dim=dim(dat)
