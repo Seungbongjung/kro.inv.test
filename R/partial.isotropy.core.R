@@ -33,7 +33,7 @@
 #' Sung, B. and Hoff, P. (2025). Testing Separability of High-Dimensional Covariance Matrices.
 #' arXiv preprint arXiv:2506.17463.
 #'
-#' @import pracma
+#' @importFrom pracma randortho
 #' @import stats
 #' @export
 pi.rank1.core=function(p1,lambda.gen=TRUE){
@@ -55,7 +55,7 @@ pi.rank1.core=function(p1,lambda.gen=TRUE){
   K2=crossprod(K2,K2)/n
 
   # randomly generate the factor matrix for rank-1 core.
-  A=pracma::randortho(p1)*sqrt(p1)
+  A=randortho(p1)*sqrt(p1)
 
   return(list(K1=K1,K2=K2,A=A,lambda=lambda))
 
@@ -99,7 +99,8 @@ pi.rank1.core=function(p1,lambda.gen=TRUE){
 #' Sung, B. and Hoff, P. (2025). Testing Separability of High-Dimensional Covariance Matrices.
 #' arXiv preprint arXiv:2506.17463.
 #'
-#' @import pracma
+#' @importFrom pracma randortho
+#' @importFrom pracma gcd
 #' @import stats
 #' @export
 pi.rank2.core=function(p1,p2,lambda.gen=TRUE){
@@ -129,7 +130,7 @@ pi.rank2.core=function(p1,p2,lambda.gen=TRUE){
   # randomly generate the factor matrices for rank-2 core
   if(p.max==p.min){
 
-    U=pracma::randortho(p1); V=pracma::randortho(p1)
+    U=randortho(p1); V=randortho(p1)
     D1=diag(sort(stats::runif(p1,0,1),decreasing=TRUE))
     D2=diag(sqrt(1-diag(D1)^2)*sample(c(-1,1),size=p1,replace=TRUE))
     A=array(0,dim=c(p1,p1,2))
@@ -138,15 +139,15 @@ pi.rank2.core=function(p1,p2,lambda.gen=TRUE){
 
   }else{
 
-    m=pracma::gcd(p.max,p.min)
+    m=gcd(p.max,p.min)
     k=p.min/m
 
     A=array(0,dim=c(p.max,p.min,2))
 
-    U=pracma::randortho(p.max)
+    U=randortho(p.max)
     D1=diag(rep(sqrt(k:1),each=m))
     D2=diag(rep(sqrt(1:k),each=m))
-    V=pracma::randortho(p.min)
+    V=randortho(p.min)
     A1=tcrossprod(tcrossprod(U[,1:p.min],D1),V)
     A2=tcrossprod(tcrossprod(U[,(m+1):p.max],D2),V)
     A1=sqrt(m)*A1; A2=sqrt(m)*A2
@@ -201,7 +202,7 @@ pi.rank2.core=function(p1,p2,lambda.gen=TRUE){
 #' Sung, B. and Hoff, P. (2025). Testing Separability of High-Dimensional Covariance Matrices.
 #' arXiv preprint arXiv:2506.17463.
 #'
-#' @import pracma
+#' @importFrom pracma randortho
 #' @import covKCD
 #' @import stats
 #' @export
@@ -242,7 +243,7 @@ pi.rank_r.core=function(p1,p2,r,lambda.gen=TRUE){
 
   }else{
 
-    A=pracma::randortho(p.max)*sqrt(p.min)
+    A=randortho(p.max)*sqrt(p.min)
     if(p1>=p2){
       A=array(A,dim=c(p1,p2,r))
     }else{

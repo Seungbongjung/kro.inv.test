@@ -29,6 +29,9 @@ export(sym.root)
 import(RMTstat)
 import(RSpectra)
 import(covKCD)
-import(pracma)
 import(rTensor)
 import(stats)
+importFrom(pracma,
+  gcd,
+  randortho
+)
