@@ -1,7 +1,7 @@
 kro.inv.test
 ================
 Bongjung Sung
-2026-07-06
+2026-12-02
 
 ### Kronecker-Invariant Tests for High-Dimensional Separability Testing
 
@@ -9,7 +9,9 @@ Suppose $Y_1,\ldots,Y_n$ are i.i.d. $p_1\times p_2$ random matrices with
 $V[Y_1]=\Sigma$. Using this data, we test the separability of $\Sigma$,
 i.e.,
 
-$$H_0: \Sigma=\Sigma_2\otimes\Sigma_1 \quad \text{versus} \quad H_1:\Sigma\neq \Sigma_2\otimes \Sigma_1,$$
+$$
+H_0: \Sigma=\Sigma_2\otimes\Sigma_1 \quad \text{versus} \quad H_1:\Sigma\neq \Sigma_2\otimes \Sigma_1,
+$$
 
 where $\Sigma_1$ and $\Sigma_2$ denote the row and column covariance
 matrices, respectively.
@@ -22,7 +24,9 @@ obtained by whitening $\Sigma$ through $K$. A key insight is that
 $\Sigma$ is separable if and only if $C=I_{p_1p_2}$. Thus, testing the
 separability of $\Sigma$ is equivalent to testing
 
-$$H_0: C=I_p \quad \text{versus} \quad H_1: C\neq I_p$$
+$$
+H_0: C=I_p \quad \text{versus} \quad H_1: C\neq I_p
+$$
 
 , motivating the use of the sample core $\hat{C}$ for separability
 testing, namely, the core component of the sample covariance matrix $S$.
@@ -38,16 +42,17 @@ the sphericity, and the separable expansion of the sample core
 $\hat{C}$. For each test, we provide functions that implement
 Monte-Carlo simulations of the corresponding test statistics under both
 the null and alternative hypotheses. The empirical power is evaluated
-based on a Monte-Carlo simulation scheme. The (approximately) nonparametric 
-power is also provided based on a permutation approach.
+based on a Monte-Carlo simulation scheme. The (approximately)
+nonparametric power is also provided based on a permutation approach.
 
-While the theoretical proof of the asymptotic null distribution of the largest 
-eigenvalue of the sample core, conjectured to be the Tracy-Widom law, 
-is not available, we allow for users to transform this test statistic and 
-simulate a null distribution to examine the plausibility of the conjecture. 
-We also provide the power by comparing this test statistic to the Tracy-Widom 
-law. However, we do not recommend users to use this power to compare the power 
-with other separability tests, as the conjecture is not theoretically justified.         
+While the theoretical proof of the asymptotic null distribution of the
+largest eigenvalue of the sample core, conjectured to be the Tracy-Widom
+law, is not available, we allow for users to transform this test
+statistic and simulate a null distribution to examine the plausibility
+of the conjecture. We also provide the power by comparing this test
+statistic to the Tracy-Widom law. However, we do not recommend users to
+use this power to compare the power with other separability tests, as
+the conjecture is not theoretically justified.
 
 The functions that randomly generate a list of the parameters
 constituting the covariance matrix with a partial-isotropy core are also
