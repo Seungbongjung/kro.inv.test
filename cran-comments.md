@@ -12,5 +12,5 @@
 
 * This is a resubmission of my R package "kro.inv.test" (updating version 0.1.3 to 0.2.0) to add functions for evaluating the power based on permutation.  
 * These include large.eig.power.perm, sep.exp.power.perm, and elrt.power.perm, and their data-specific versions. 
-* These functions are added to reduce the effect of a specific data-generating function.
+* These functions are added to reduce the effect of a specific data-generating distribution.
 * The function tw.para is deleted, as it leads to an (statistically) infeasible test.  
